@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공공임대 스터디</title>
+<meta name="description" content="LH·GH·SH 공공임대주택을 함께 공부하는 인터랙티브 교재 모음">
+<style>
+:root {
+  --bg: #f6f7f8; --fg: #1d2127; --muted: #59606a; --faint: #8a919a; --line: #dde1e6; --card: #ffffff; --soft: #eef0f3;
+  --accent: #1f6f5c; --accent-bg: #e2f2ec;
+  --wait: #8a5a00; --wait-bg: #fbf0d5;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15181c; --fg: #e8ebee; --muted: #aab1ba; --faint: #858d97; --line: #343a42; --card: #1f2429; --soft: #282e34;
+    --accent: #6fcfb0; --accent-bg: #163a30;
+    --wait: #e7c36a; --wait-bg: #4a3608;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15181c; --fg: #e8ebee; --muted: #aab1ba; --faint: #858d97; --line: #343a42; --card: #1f2429; --soft: #282e34;
+  --accent: #6fcfb0; --accent-bg: #163a30;
+  --wait: #e7c36a; --wait-bg: #4a3608;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  line-height: 1.6; word-break: keep-all;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 48px 16px 64px; }
+header { margin-bottom: 32px; }
+.kick { font-size: 14px; font-weight: 700; letter-spacing: .04em; color: var(--accent); margin: 0 0 6px; }
+h1 { font-size: clamp(30px, 6vw, 44px); line-height: 1.2; margin: 0 0 12px; letter-spacing: -.01em; }
+.lead { color: var(--muted); font-size: 17px; margin: 0; max-width: 640px; }
+h2 { font-size: 20px; margin: 40px 0 14px; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.item a, .item .box {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 18px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  color: inherit; text-decoration: none;
+}
+.item a:hover { border-color: var(--accent); }
+.item a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.num {
+  flex: none; width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 700; font-size: 15px;
+  background: var(--soft); color: var(--muted);
+}
+.item a .num { background: var(--accent-bg); color: var(--accent); }
+.body { flex: 1; min-width: 0; }
+.title { font-weight: 700; font-size: 17px; margin: 0 0 2px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.desc { color: var(--muted); font-size: 15px; margin: 0; }
+.tag { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+.tag.wait { background: var(--wait-bg); color: var(--wait); }
+.tag.ready { background: var(--accent-bg); color: var(--accent); }
+.item .box { opacity: .75; }
+.links { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.links a {
+  display: block; padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  color: inherit; text-decoration: none;
+}
+.links a:hover { border-color: var(--accent); }
+.links b { display: block; font-size: 15px; }
+.links span { color: var(--muted); font-size: 14px; }
+.note {
+  margin-top: 40px; padding: 16px 18px; background: var(--soft); border-radius: 10px;
+  color: var(--muted); font-size: 14px;
+}
+.note p { margin: 0; }
+.note p + p { margin-top: 6px; }
+footer { margin-top: 32px; color: var(--faint); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kick">함께 공부하는 부동산</p>
+    <h1>공공임대 스터디</h1>
+    <p class="lead">LH·GH·SH 같은 공공기관이 공급하는 임대주택을, 직접 눌러 보며 익히는 교재 모음입니다. 위에서부터 차례로 보면 됩니다.</p>
+  </header>
+
+  <h2>교재</h2>
+  <ol class="list">
+    <!-- 교재를 완성하면 아래 <div class="box"> 를 <a href="파일이름.html"> 로 바꾸고 tag 를 ready 로 바꿉니다. -->
+    <li class="item">
+      <div class="box">
+        <span class="num">1</span>
+        <div class="body">
+          <p class="title">공공임대 유형 한눈에 보기 <span class="tag wait">준비 중</span></p>
+          <p class="desc">영구·국민·행복주택·통합공공임대·장기전세 등 유형별 임대료, 거주 기간, 대상 비교</p>
+        </div>
+      </div>
+    </li>
+    <li class="item">
+      <div class="box">
+        <span class="num">2</span>
+        <div class="body">
+          <p class="title">자격 요건과 소득 기준 계산기 <span class="tag wait">준비 중</span></p>
+          <p class="desc">무주택 세대구성원, 소득·자산 기준. 가구원 수와 소득을 넣어 내 구간 확인하기</p>
+        </div>
+      </div>
+    </li>
+    <li class="item">
+      <div class="box">
+        <span class="num">3</span>
+        <div class="body">
+          <p class="title">청약통장과 선정 방식 <span class="tag wait">준비 중</span></p>
+          <p class="desc">순위제와 배점제, 유형별로 청약통장이 어떻게 반영되는지</p>
+        </div>
+      </div>
+    </li>
+    <li class="item">
+      <div class="box">
+        <span class="num">4</span>
+        <div class="body">
+          <p class="title">모집공고 읽는 법 <span class="tag wait">준비 중</span></p>
+          <p class="desc">실제 공고문 구조를 따라가며 공급 대상, 기준표, 임대 조건, 일정 찾기</p>
+        </div>
+      </div>
+    </li>
+    <li class="item">
+      <div class="box">
+        <span class="num">5</span>
+        <div class="body">
+          <p class="title">계약과 거주 중 규칙 <span class="tag wait">준비 중</span></p>
+          <p class="desc">보증금·월세 전환, 재계약, 임대료 인상 상한, 기준 초과 시 할증과 퇴거</p>
+        </div>
+      </div>
+    </li>
+  </ol>
+
+  <h2>공식 사이트</h2>
+  <div class="links">
+    <a href="https://www.myhome.go.kr" target="_blank" rel="noopener"><b>마이홈포털</b><span>자가진단으로 신청 가능한 유형 확인</span></a>
+    <a href="https://apply.lh.or.kr" target="_blank" rel="noopener"><b>LH청약플러스</b><span>LH 모집공고와 신청</span></a>
+    <a href="https://apply.gh.or.kr" target="_blank" rel="noopener"><b>GH 주거복지포털</b><span>경기 지역 공고</span></a>
+    <a href="https://www.i-sh.co.kr" target="_blank" rel="noopener"><b>SH 서울주택도시공사</b><span>서울 지역, 장기전세</span></a>
+  </div>
+
+  <div class="note">
+    <p>소득·자산 기준, 임대료 비율 같은 숫자는 해마다 바뀝니다. 교재마다 기준 연도를 적어 두었으니, 실제 신청 전에는 반드시 최신 모집공고로 확인하세요.</p>
+    <p>이 사이트는 공부용 정리 자료이며 공식 안내가 아닙니다.</p>
+  </div>
+
+  <footer>마지막 갱신 2026-12-01</footer>
+</div>
+</body>
+</html>
