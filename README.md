@@ -9,6 +9,13 @@ GitHub Pages로 배포되며, `index.html`이 목차입니다.
 2. `index.html` 목차에서 해당 항목의 `<div class="box">`를 `<a href="파일이름.html">`로 바꾸고, `tag wait`를 `tag ready`로, 글자를 "준비 중"에서 "공개"로 바꿉니다.
 3. 커밋하고 푸시하면 1~2분 뒤 사이트에 반영됩니다.
 
+## 내집마련 퀘스트 (게임형)
+
+- `quest.html`: 사이트에 올라가는 게임 페이지
+- `prototype/lv1-quest.html`: 같은 내용의 시안 원본 (claude.ai 아티팩트로 미리보기할 때 쓰는 버전, HTML 뼈대 없이 본문만)
+- `content/lv1.md`: Lv1 내용 구성안
+- 진행 상황은 각자 브라우저(localStorage)에만 저장됩니다.
+
 ## 주의
 
 - 공개 저장소입니다. 개인정보나 회사 자료는 넣지 않습니다.
