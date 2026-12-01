@@ -98,7 +98,6 @@ h1, h2, h3, .display { font-family: var(--font-display); font-weight: 400; lette
   background: color-mix(in srgb, var(--surface) 88%, transparent); border: 1px solid var(--line);
   display: grid; gap: 4px;
 }
-.drag-hint { position: absolute; right: 14px; top: 16px; font-size: 12px; color: var(--muted); pointer-events: none; }
 
 /* 패널 */
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 22px; min-width: 0; }
@@ -243,7 +242,6 @@ h1, h2, h3, .display { font-family: var(--font-display); font-weight: 400; lette
       <div id="scene"></div>
       <div class="fallback" id="fallback" hidden>3D 캐릭터를 불러오지 못했어요.<br>퀘스트는 그대로 진행할 수 있어요.</div>
       <div class="title-tag"><span class="who" id="whoName">모험가</span><span class="ttl" id="whoTitle">칭호 없음</span></div>
-      <span class="drag-hint">드래그해서 돌려 보기</span>
     </div>
 
     <section class="panel" id="panel" aria-live="polite"></section>
