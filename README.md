@@ -12,7 +12,6 @@ GitHub Pages로 배포되며, `index.html`이 목차입니다.
 ## 내집마련 퀘스트 (게임형)
 
 - `quest.html`: 사이트에 올라가는 게임 페이지
-- `prototype/lv1-quest.html`: 같은 내용의 시안 원본 (claude.ai 아티팩트로 미리보기할 때 쓰는 버전, HTML 뼈대 없이 본문만)
 - `content/lv1.md`: Lv1 내용 구성안
 - 진행 상황은 각자 브라우저(localStorage)에만 저장됩니다.
 

@@ -94,15 +94,10 @@ h1, h2, h3, .display { font-family: var(--font-display); font-weight: 400; lette
 .title-tag .who { font-family: var(--font-display); font-size: 22px; line-height: 1.2; }
 .title-tag .ttl { font-size: 13px; color: var(--muted); }
 .title-tag .ttl.on { color: var(--acorn); font-weight: 700; }
-.wardrobe {
   position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 10px 14px; border-radius: 12px;
   background: color-mix(in srgb, var(--surface) 88%, transparent); border: 1px solid var(--line);
   display: grid; gap: 4px;
 }
-.wardrobe .top { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
-.wardrobe .top b { font-weight: 700; }
-.wardrobe .top span { color: var(--muted); }
-.wardrobe input { width: 100%; accent-color: var(--teal); }
 .drag-hint { position: absolute; right: 14px; top: 16px; font-size: 12px; color: var(--muted); pointer-events: none; }
 
 /* 패널 */
@@ -249,10 +244,6 @@ h1, h2, h3, .display { font-family: var(--font-display); font-weight: 400; lette
       <div class="fallback" id="fallback" hidden>3D 캐릭터를 불러오지 못했어요.<br>퀘스트는 그대로 진행할 수 있어요.</div>
       <div class="title-tag"><span class="who" id="whoName">모험가</span><span class="ttl" id="whoTitle">칭호 없음</span></div>
       <span class="drag-hint">드래그해서 돌려 보기</span>
-      <div class="wardrobe">
-        <div class="top"><b id="wardLabel">지금 모습</b><span id="wardItem">아직 아이템 없음</span></div>
-        <input type="range" id="ward" min="0" max="7" step="1" value="0" aria-label="레벨별 치장 미리보기">
-      </div>
     </div>
 
     <section class="panel" id="panel" aria-live="polite"></section>
@@ -378,7 +369,7 @@ function renderHud() {
   $('#hudNut').textContent = S.nuts;
   $('#whoName').textContent = nameOf();
   const tt = $('#whoTitle'); tt.textContent = S.cleared ? '칭호: 집 구하기 입문자' : '칭호 없음'; tt.classList.toggle('on', S.cleared);
-  if (!wardDragging) setWard(S.cleared ? 1 : 0, false);
+  setOutfit(S.cleared ? 1 : 0);
 }
 
 /* ===== 화면 ===== */
@@ -551,21 +542,15 @@ $('#resetBtn').addEventListener('click', () => {
 
 /* ===== 3D 캐릭터 ===== */
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let itemGroups = [], pops = [], wardDragging = false, celebrateT = 0;
-function setWard(n, preview) {
-  const w = $('#ward'); w.value = n;
-  const earned = S.cleared ? 1 : 0;
-  $('#wardLabel').textContent = preview && n !== earned ? `미리보기 · Lv${Math.max(1, n)}${n ? ' 클리어 모습' : ''}` : '지금 모습';
-  $('#wardItem').textContent = n === 0 ? '아직 아이템 없음' : ITEMS.slice(0, n).slice(-2).join(' + ') + (n > 2 ? ` 외 ${n - 2}개` : '');
+let itemGroups = [], pops = [], celebrateT = 0;
+/* 클리어한 레벨 수(n)만큼 아이템 착용 */
+function setOutfit(n) {
   itemGroups.forEach((g, i) => {
     const show = i < n;
     if (show && !g.visible) { g.visible = true; g.scale.setScalar(0.01); pops.push(g); }
     if (!show) g.visible = false;
   });
 }
-const ward = $('#ward');
-ward.addEventListener('input', () => { wardDragging = true; setWard(+ward.value, true); });
-ward.addEventListener('change', () => { wardDragging = false; });
 
 function celebrate() { celebrateT = 1.6; }
 
@@ -686,7 +671,7 @@ function init3D() {
   new ResizeObserver(resize).observe(host); resize();
 
   const clock = new THREE.Clock();
-  setWard(S.cleared ? 1 : 0, false);
+  setOutfit(S.cleared ? 1 : 0);
   (function loop() {
     const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
     if (!dragging) { rotY += vel; vel *= 0.92; idle += dt; if (!reduceMotion && idle > 2) rotY += dt * 0.25; }
