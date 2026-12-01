@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공공임대 유형 비교</title>
+<meta name="description" content="영구·국민·행복주택·통합공공임대·장기전세 등 공공임대 유형을 눌러 보며 비교하는 교재">
+<style>
+:root {
+  --bg: #f6f7f8; --fg: #1d2127; --muted: #59606a; --faint: #8a919a; --line: #dde1e6; --card: #ffffff; --soft: #eef0f3;
+  --accent: #1f6f5c; --accent-bg: #e2f2ec;
+  --build: #2f6fc0; --build-bg: #e5effb;     /* 건설형 */
+  --buy: #7a4fc0; --buy-bg: #efe8fb;         /* 매입형 */
+  --jeonse: #c2410c; --jeonse-bg: #fdeadf;   /* 전세형 */
+  --private: #5f6b78; --private-bg: #eceff2; /* 민간지원 */
+  --ok: #2f7a1c; --ok-bg: #eaf3de; --no: #8a919a; --no-bg: #eef0f3; --warn: #8a5a00; --warn-bg: #fbf0d5;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15181c; --fg: #e8ebee; --muted: #aab1ba; --faint: #858d97; --line: #343a42; --card: #1f2429; --soft: #282e34;
+    --accent: #6fcfb0; --accent-bg: #163a30;
+    --build: #7fb0ef; --build-bg: #16304f; --buy: #b79bf3; --buy-bg: #2e2352;
+    --jeonse: #f3925c; --jeonse-bg: #47230f; --private: #aab4bf; --private-bg: #2a3038;
+    --ok: #97c459; --ok-bg: #223f0a; --no: #858d97; --no-bg: #282e34; --warn: #e7c36a; --warn-bg: #4a3608;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15181c; --fg: #e8ebee; --muted: #aab1ba; --faint: #858d97; --line: #343a42; --card: #1f2429; --soft: #282e34;
+  --accent: #6fcfb0; --accent-bg: #163a30;
+  --build: #7fb0ef; --build-bg: #16304f; --buy: #b79bf3; --buy-bg: #2e2352;
+  --jeonse: #f3925c; --jeonse-bg: #47230f; --private: #aab4bf; --private-bg: #2a3038;
+  --ok: #97c459; --ok-bg: #223f0a; --no: #858d97; --no-bg: #282e34; --warn: #e7c36a; --warn-bg: #4a3608;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  line-height: 1.6; word-break: keep-all;
+}
+a { color: var(--accent); }
+.topbar {
+  position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.topbar .in { max-width: 960px; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; gap: 8px; height: 52px; overflow-x: auto; scrollbar-width: none; }
+.topbar .in::-webkit-scrollbar { display: none; }
+.topbar a { flex: none; font-size: 14px; text-decoration: none; color: var(--muted); padding: 6px 10px; border-radius: 8px; white-space: nowrap; }
+.topbar a:hover { background: var(--soft); color: var(--fg); }
+.topbar a.home { font-weight: 700; color: var(--fg); }
+.topbar a.on { background: var(--accent-bg); color: var(--accent); font-weight: 700; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 32px 16px 72px; }
+.kick { font-size: 14px; font-weight: 700; letter-spacing: .04em; color: var(--accent); margin: 0 0 6px; }
+h1 { font-size: clamp(28px, 6vw, 42px); line-height: 1.2; margin: 0 0 12px; letter-spacing: -.01em; }
+h2 { font-size: clamp(22px, 4.5vw, 28px); line-height: 1.3; margin: 0 0 8px; }
+h3 { font-size: 18px; margin: 0 0 6px; }
+.lead { color: var(--muted); font-size: 17px; margin: 0; max-width: 680px; }
+section { padding-top: 56px; }
+.sec-lead { color: var(--muted); margin: 0 0 20px; }
+.basis { display: inline-block; margin-top: 14px; font-size: 13px; color: var(--warn); background: var(--warn-bg); padding: 4px 10px; border-radius: 999px; }
+
+/* 1. 큰 그림 */
+.families { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.fam { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; border-top: 4px solid var(--c); }
+.fam h3 { color: var(--c); }
+.fam p { margin: 0 0 8px; color: var(--muted); font-size: 15px; }
+.fam .ex { font-size: 14px; color: var(--fg); margin: 0; }
+.providers { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+.providers span { font-size: 14px; background: var(--soft); padding: 4px 10px; border-radius: 8px; }
+
+/* 칩 / 버튼 */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.chip {
+  font: inherit; font-size: 14px; cursor: pointer; padding: 7px 14px; border-radius: 999px;
+  background: var(--card); color: var(--fg); border: 1px solid var(--line);
+}
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 700; }
+.chip:focus-visible, .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fam-tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: var(--c); background: var(--cb); white-space: nowrap; }
+
+/* 2. 유형 카드 */
+.types { display: grid; grid-template-columns: 240px 1fr; gap: 16px; }
+.tablist { display: flex; flex-direction: column; gap: 6px; }
+.tab {
+  font: inherit; text-align: left; cursor: pointer; padding: 10px 14px; border-radius: 10px;
+  background: var(--card); color: var(--fg); border: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 8px;
+}
+.tab:hover { border-color: var(--accent); }
+.tab[aria-selected="true"] { border-color: var(--accent); background: var(--accent-bg); font-weight: 700; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; }
+.panel h3 { font-size: 24px; margin-bottom: 4px; }
+.panel .one { color: var(--muted); margin: 0 0 18px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 18px; }
+.fact { background: var(--soft); border-radius: 10px; padding: 12px 14px; }
+.fact .k { font-size: 13px; color: var(--muted); }
+.fact .v { font-size: 17px; font-weight: 700; }
+.pc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.pc h4 { margin: 0 0 6px; font-size: 15px; }
+.pc ul { margin: 0; padding-left: 18px; font-size: 15px; }
+.pc .pro h4 { color: var(--ok); }
+.pc .con h4 { color: var(--warn); }
+
+/* 3. 비교 표 */
+.tablewrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 15px; }
+th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 13px; color: var(--muted); font-weight: 700; background: var(--soft); }
+tr:last-child td { border-bottom: 0; }
+tr.dim td { opacity: .35; }
+td.name { font-weight: 700; white-space: nowrap; }
+.count { font-size: 14px; color: var(--muted); margin: 10px 0 0; }
+
+/* 4. 임대료 슬라이더 */
+.calc { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+.calc label { font-weight: 700; display: block; margin-bottom: 6px; }
+.calc .row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.calc input[type=range] { flex: 1; min-width: 200px; accent-color: var(--accent); }
+.calc .big { font-size: 22px; font-weight: 700; min-width: 120px; }
+.bars { margin-top: 20px; display: grid; gap: 10px; }
+.bar { display: grid; grid-template-columns: 130px 1fr 140px; gap: 12px; align-items: center; font-size: 14px; }
+.bar .nm { font-weight: 700; }
+.bar .track { position: relative; height: 16px; background: var(--soft); border-radius: 8px; }
+.bar .fill { position: absolute; top: 0; bottom: 0; border-radius: 8px; background: var(--c); opacity: .9; }
+.bar .fill.upto { opacity: .35; }
+.bar .market { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--fg); right: 0; }
+.bar .amt { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.legend { margin-top: 14px; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 14px; }
+.legend i { display: inline-block; width: 18px; height: 10px; border-radius: 4px; background: var(--accent); vertical-align: middle; margin-right: 4px; }
+.legend i.l { opacity: .35; }
+
+/* 5. 나에게 맞는 유형 */
+.quiz { display: grid; gap: 18px; }
+.q { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+.q .qt { font-weight: 700; margin: 0 0 10px; }
+.q .chips { margin: 0; }
+.q .hint { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+.result { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.rcard { border-radius: 12px; padding: 14px 16px; border: 1px solid var(--line); background: var(--card); }
+.rcard.yes { border-color: var(--ok); background: var(--ok-bg); }
+.rcard.no { opacity: .55; }
+.rcard .t { font-weight: 700; display: flex; justify-content: space-between; gap: 8px; }
+.rcard .why { font-size: 14px; color: var(--muted); margin: 4px 0 0; }
+.badge { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.badge.yes { color: var(--ok); background: var(--card); }
+.badge.no { color: var(--no); background: var(--no-bg); }
+
+/* 6. 정리 */
+.takeaways { display: grid; gap: 10px; counter-reset: t; padding: 0; margin: 0; list-style: none; }
+.takeaways li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px 14px 56px; position: relative; }
+.takeaways li::before {
+  counter-increment: t; content: counter(t); position: absolute; left: 16px; top: 14px;
+  width: 28px; height: 28px; border-radius: 50%; background: var(--accent-bg); color: var(--accent);
+  display: grid; place-items: center; font-weight: 700; font-size: 14px;
+}
+.next { margin-top: 28px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.next a { text-decoration: none; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--fg); }
+.next a:hover { border-color: var(--accent); }
+.disclaimer { margin-top: 32px; padding: 14px 16px; border-radius: 10px; background: var(--soft); color: var(--muted); font-size: 14px; }
+
+@media (max-width: 720px) {
+  .types { grid-template-columns: 1fr; }
+  .tablist { flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
+  .tab { flex: none; }
+  .tab .fam-tag { display: none; }
+  .pc { grid-template-columns: 1fr; }
+  .panel { padding: 18px; }
+  .bar { grid-template-columns: 1fr auto; }
+  .bar .track { grid-column: 1 / -1; grid-row: 2; }
+}
+</style>
+</head>
+<body>
+<nav class="topbar" aria-label="교재 목차">
+  <div class="in">
+    <a class="home" href="./">← 목차</a>
+    <a href="#map">큰 그림</a>
+    <a href="#types">유형별 카드</a>
+    <a href="#compare">비교 표</a>
+    <a href="#rent">임대료 감 잡기</a>
+    <a href="#match">나에게 맞는 유형</a>
+    <a href="#sum">정리</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header>
+    <p class="kick">교재 1</p>
+    <h1>공공임대 유형 한눈에 보기</h1>
+    <p class="lead">공공임대는 이름이 많아서 처음엔 헷갈립니다. 이 교재에서는 유형들을 네 묶음으로 나누고, 버튼을 눌러 가며 임대료·거주 기간·대상을 비교해 봅니다.</p>
+    <span class="basis">2026년 12월 정리 · 숫자는 대략적인 범위이며 공고마다 다릅니다</span>
+  </header>
+
+  <section id="map">
+    <h2>1. 큰 그림: 네 묶음으로 나누기</h2>
+    <p class="sec-lead">유형 이름을 외우기 전에, "집을 어떻게 마련해서 빌려주는가"로 나누면 훨씬 쉽습니다.</p>
+    <div class="families">
+      <div class="fam" style="--c: var(--build)">
+        <h3>건설형</h3>
+        <p>공공기관이 단지를 직접 지어서 빌려줍니다. 아파트가 많고, 오래 살 수 있는 유형이 모여 있습니다.</p>
+        <p class="ex">영구임대 · 국민임대 · 행복주택 · 통합공공임대 · 장기전세</p>
+      </div>
+      <div class="fam" style="--c: var(--buy)">
+        <h3>매입형</h3>
+        <p>기존 주택(주로 다세대·오피스텔)을 공공이 사들여 빌려줍니다. 도심 위치가 많습니다.</p>
+        <p class="ex">매입임대 (청년·신혼부부·일반 등)</p>
+      </div>
+      <div class="fam" style="--c: var(--jeonse)">
+        <h3>전세형</h3>
+        <p>내가 고른 집이나 공공이 확보한 집을 전세로 빌려줍니다. 집을 직접 고를 수 있는 게 특징입니다.</p>
+        <p class="ex">전세임대 · 든든전세</p>
+      </div>
+      <div class="fam" style="--c: var(--private)">
+        <h3>민간지원형</h3>
+        <p>민간 사업자가 짓고 운영하되, 공공 지원을 받는 대신 임대료와 기간에 제한을 둡니다.</p>
+        <p class="ex">공공지원민간임대</p>
+      </div>
+    </div>
+    <div class="providers" aria-label="주요 공급 기관">
+      <span><b>LH</b> 한국토지주택공사 (전국)</span>
+      <span><b>SH</b> 서울주택도시공사</span>
+      <span><b>GH</b> 경기주택도시공사</span>
+      <span><b>iH</b> 인천도시공사</span>
+      <span>그 외 지역 도시공사</span>
+    </div>
+  </section>
+
+  <section id="types">
+    <h2>2. 유형별 카드</h2>
+    <p class="sec-lead">왼쪽(폰에서는 위쪽) 버튼을 눌러 유형을 바꿔 보세요.</p>
+    <div class="types">
+      <div class="tablist" role="tablist" aria-label="공공임대 유형" id="tablist"></div>
+      <div class="panel" role="tabpanel" id="panel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <h2>3. 비교 표</h2>
+    <p class="sec-lead">나에게 해당하는 대상을 눌러 보세요. 해당하지 않는 유형은 흐리게 표시됩니다.</p>
+    <div class="chips" id="who" role="group" aria-label="대상 선택"></div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>유형</th><th>묶음</th><th>임대료 (시세 대비)</th><th>최장 거주</th><th>주 대상</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <p class="count" id="count"></p>
+  </section>
+
+  <section id="rent">
+    <h2>4. 임대료 감 잡기</h2>
+    <p class="sec-lead">같은 집을 시장에서 빌릴 때 월 비용이 얼마인지 정해 보세요. 유형별로 대략 얼마가 되는지 막대로 보여 줍니다. (보증금을 월세로 환산한 "월 주거비"로 생각하면 됩니다.)</p>
+    <div class="calc">
+      <label for="market">시세 기준 월 주거비</label>
+      <div class="row">
+        <input type="range" id="market" min="30" max="250" step="5" value="100">
+        <span class="big" id="marketOut">100만 원</span>
+      </div>
+      <div class="bars" id="bars"></div>
+      <div class="legend">
+        <span><i></i>보통 범위</span>
+        <span><i class="l"></i>"이하" 상한만 정해진 경우</span>
+        <span>전세임대는 계산 방식이 달라 제외 (지원받은 전세금의 이자만 부담)</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="match">
+    <h2>5. 나에게 맞는 유형 찾기</h2>
+    <p class="sec-lead">두 가지만 고르면 신청해 볼 만한 유형을 골라 줍니다. 아주 대략적인 감을 잡는 용도입니다.</p>
+    <div class="quiz">
+      <div class="q">
+        <p class="qt">Q1. 나(우리 가구)는 어디에 가까운가요?</p>
+        <div class="chips" id="qWho" role="group" aria-label="가구 유형"></div>
+      </div>
+      <div class="q">
+        <p class="qt">Q2. 가구 월소득은 어느 구간인가요?</p>
+        <div class="chips" id="qInc" role="group" aria-label="소득 구간"></div>
+        <p class="hint">공고에서는 "전년도 도시근로자 가구원수별 월평균소득의 ○○%"로 기준을 정합니다. 정확한 계산은 교재 2에서 다룹니다. 지금은 대략 골라 보세요.</p>
+      </div>
+      <div class="result" id="result"></div>
+    </div>
+  </section>
+
+  <section id="sum">
+    <h2>6. 정리</h2>
+    <ol class="takeaways">
+      <li><b>싸고 오래 살수록 자격이 까다롭습니다.</b> 영구·국민임대는 임대료가 가장 낮지만 소득 기준이 엄격합니다. 든든전세·공공지원민간임대는 문턱이 낮은 대신 시세에 가깝습니다.</li>
+      <li><b>통합공공임대가 앞으로의 중심입니다.</b> 영구·국민·행복주택을 하나로 합쳐 소득에 따라 임대료를 다르게 받는 방식이고, 최장 30년까지 살 수 있습니다.</li>
+      <li><b>거주 기간은 "자격을 유지할 때"의 최대치입니다.</b> 재계약할 때마다 소득·자산을 다시 보기 때문에, 기준을 넘으면 임대료가 오르거나 나가야 할 수 있습니다.</li>
+      <li><b>최종 판단은 모집공고로.</b> 같은 유형도 지역·단지·연도에 따라 기준과 임대료가 다릅니다. 마이홈포털 자가진단과 실제 공고문을 꼭 확인하세요.</li>
+    </ol>
+    <div class="next">
+      <a href="./">← 목차로</a>
+    </div>
+    <div class="disclaimer">이 교재는 공부용 정리 자료이며 공식 안내가 아닙니다. 수치는 2026년 12월 기준으로 정리한 대략적인 범위이고, 정책 변경에 따라 달라질 수 있습니다.</div>
+  </section>
+</main>
+
+<script>
+const FAM = {
+  build:   { name: '건설형',   c: 'var(--build)',   cb: 'var(--build-bg)' },
+  buy:     { name: '매입형',   c: 'var(--buy)',     cb: 'var(--buy-bg)' },
+  jeonse:  { name: '전세형',   c: 'var(--jeonse)',  cb: 'var(--jeonse-bg)' },
+  private: { name: '민간지원', c: 'var(--private)', cb: 'var(--private-bg)' },
+};
+const WHO = [
+  { id: 'low',   name: '저소득·수급자' },
+  { id: 'youth', name: '청년' },
+  { id: 'newly', name: '신혼부부' },
+  { id: 'elder', name: '고령자' },
+  { id: 'gen',   name: '일반 무주택' },
+];
+/* 소득 구간: 도시근로자 월평균소득 대비 (대략) */
+const INC = [
+  { lv: 1, name: '수급자·차상위' },
+  { lv: 2, name: '70% 이하' },
+  { lv: 3, name: '70~120%' },
+  { lv: 4, name: '120~150%' },
+  { lv: 5, name: '150% 초과' },
+];
+/* rent: [하한, 상한] 시세 대비 %. upto=true 면 상한만 정해진 경우. maxInc: 대략 신청 가능한 최고 소득 구간 */
+const TYPES = [
+  { id: 'perm', name: '영구임대', fam: 'build', rent: [25, 35], rentTxt: '약 30%', years: '자격 유지 시 계속', yearsShort: '계속(재계약)',
+    who: ['low'], maxInc: 1, whoTxt: '수급자, 한부모, 국가유공자 등',
+    one: '가장 저렴한 공공임대. 사회적 보호가 필요한 가구를 위한 주택입니다.',
+    pro: ['임대료가 가장 낮음', '자격만 유지하면 계속 거주 가능'],
+    con: ['대상이 매우 좁음', '대부분 소형 평형', '새로 짓는 물량은 통합공공임대로 넘어가는 중'] },
+  { id: 'nat', name: '국민임대', fam: 'build', rent: [60, 80], rentTxt: '약 60~80%', years: '최장 30년', yearsShort: '30년',
+    who: ['low', 'newly', 'elder', 'gen'], maxInc: 2, whoTxt: '소득 하위 계층 무주택 가구',
+    one: '저소득 무주택 가구가 오래 살 수 있도록 지은 아파트형 임대입니다.',
+    pro: ['30년까지 장기 거주', '아파트 단지가 많음'],
+    con: ['소득 기준이 엄격 (대략 도시근로자 평균 70% 이하)', '신규 공급은 통합공공임대로 전환 중'] },
+  { id: 'happy', name: '행복주택', fam: 'build', rent: [60, 80], rentTxt: '약 60~80%', years: '청년·신혼 6~10년, 고령·수급 20년', yearsShort: '6~20년',
+    who: ['youth', 'newly', 'elder', 'low'], maxInc: 3, whoTxt: '청년, 대학생, 신혼부부, 고령자 등',
+    one: '젊은 층 중심으로, 교통이 편한 곳에 짓는 임대주택입니다.',
+    pro: ['역세권·도심 입지가 많음', '청년·신혼 소득 기준이 비교적 넉넉함'],
+    con: ['청년·신혼은 거주 기간이 짧음', '원룸·소형 위주'] },
+  { id: 'unify', name: '통합공공임대', fam: 'build', rent: [35, 90], rentTxt: '약 35~90% (소득 연동)', years: '최장 30년', yearsShort: '30년',
+    who: ['low', 'youth', 'newly', 'elder', 'gen'], maxInc: 3, whoTxt: '중위소득 150% 이하 무주택 가구 (대략)',
+    one: '영구·국민·행복주택을 하나로 합친 새 유형. 소득이 낮을수록 임대료가 낮습니다.',
+    pro: ['소득에 맞춰 임대료가 정해짐', '최장 30년', '자격 문턱이 기존 유형보다 넓음'],
+    con: ['아직 공급 단지가 많지 않음', '소득이 높으면 임대료도 시세에 가까워짐'] },
+  { id: 'lease', name: '장기전세', fam: 'build', rent: [60, 80], upto: true, rentTxt: '80% 이하 (전세)', years: '최장 20년', yearsShort: '20년',
+    who: ['newly', 'gen'], maxInc: 4, whoTxt: '무주택 중산층 가구 (서울 SH 중심)',
+    one: '월세 없이 전세로 오래 사는 유형. 서울 SH가 대표적입니다.',
+    pro: ['월세 부담 없음', '중산층까지 소득 기준이 열려 있음', '20년 장기 거주'],
+    con: ['목돈(전세 보증금)이 필요', '서울 위주로 공급'] },
+  { id: 'purchase', name: '매입임대', fam: 'buy', rent: [30, 50], rentTxt: '약 30~50%', years: '유형별 6~20년', yearsShort: '6~20년',
+    who: ['low', 'youth', 'newly'], maxInc: 3, whoTxt: '청년, 신혼부부, 저소득 가구',
+    one: '공공이 사들인 다세대·오피스텔을 싸게 빌려주는 유형입니다.',
+    pro: ['임대료가 낮음', '도심에 흩어져 있어 출퇴근 위치를 고르기 쉬움'],
+    con: ['건물 상태와 구조가 제각각', '단지형 편의시설은 적음'] },
+  { id: 'jlease', name: '전세임대', fam: 'jeonse', rent: null, rentTxt: '지원받은 전세금의 이자 일부', years: '청년 최장 6년, 일반 최장 20년', yearsShort: '6~20년',
+    who: ['low', 'youth', 'newly'], maxInc: 3, whoTxt: '청년, 신혼부부, 저소득 가구',
+    one: '내가 고른 집을 공공이 전세 계약하고, 나에게 다시 빌려주는 방식입니다.',
+    pro: ['살고 싶은 집을 직접 고름', '부담이 이자 수준이라 저렴'],
+    con: ['지원 한도 안의 집을 찾아야 함', '집주인이 계약을 꺼리는 경우가 있음'] },
+  { id: 'dd', name: '든든전세', fam: 'jeonse', rent: [80, 90], upto: true, rentTxt: '90% 이하 (전세)', years: '최장 8년', yearsShort: '8년',
+    who: ['youth', 'newly', 'gen'], maxInc: 5, whoTxt: '무주택 가구 (소득·자산 기준이 느슨함)',
+    one: '공공이 확보한 주택을 시세보다 조금 싼 전세로 빌려주는 유형입니다.',
+    pro: ['소득이 높아도 노려볼 수 있음', '전세 사기 걱정이 적음'],
+    con: ['시세와 차이가 크지 않음', '8년으로 비교적 짧음', '목돈이 필요'] },
+  { id: 'pspr', name: '공공지원민간임대', fam: 'private', rent: [85, 95], upto: true, rentTxt: '95% 이하 (특별공급 85% 이하)', years: '최장 10년', yearsShort: '10년',
+    who: ['youth', 'newly', 'gen'], maxInc: 5, whoTxt: '무주택자 (일반공급은 소득 무관)',
+    one: '민간이 짓고 운영하는 새 아파트를 시세보다 조금 싸게, 10년간 빌리는 유형입니다.',
+    pro: ['신축 대단지가 많음', '일반공급은 소득 제한이 없음', '임대료 인상 폭이 제한됨'],
+    con: ['임대료가 시세에 가까움', '10년 후에는 나가야 할 수 있음'] },
+];
+
+const $ = (s) => document.querySelector(s);
+const famTag = (f) => `<span class="fam-tag" style="--c:${FAM[f].c};--cb:${FAM[f].cb}">${FAM[f].name}</span>`;
+
+/* 2. 유형 카드 */
+let current = 0;
+function renderTabs() {
+  $('#tablist').innerHTML = TYPES.map((t, i) =>
+    `<button class="tab" role="tab" id="tab-${t.id}" aria-selected="${i === current}" tabindex="${i === current ? 0 : -1}" data-i="${i}">${t.name}${famTag(t.fam)}</button>`
+  ).join('');
+  const t = TYPES[current];
+  $('#panel').setAttribute('aria-labelledby', 'tab-' + t.id);
+  $('#panel').innerHTML = `
+    ${famTag(t.fam)}
+    <h3>${t.name}</h3>
+    <p class="one">${t.one}</p>
+    <div class="facts">
+      <div class="fact"><div class="k">임대료 (시세 대비)</div><div class="v">${t.rentTxt}</div></div>
+      <div class="fact"><div class="k">최장 거주</div><div class="v">${t.years}</div></div>
+      <div class="fact"><div class="k">주 대상</div><div class="v">${t.whoTxt}</div></div>
+    </div>
+    <div class="pc">
+      <div class="pro"><h4>좋은 점</h4><ul>${t.pro.map(x => `<li>${x}</li>`).join('')}</ul></div>
+      <div class="con"><h4>주의할 점</h4><ul>${t.con.map(x => `<li>${x}</li>`).join('')}</ul></div>
+    </div>`;
+}
+$('#tablist').addEventListener('click', (e) => {
+  const b = e.target.closest('.tab'); if (!b) return;
+  current = +b.dataset.i; renderTabs(); $('#tab-' + TYPES[current].id).focus();
+});
+$('#tablist').addEventListener('keydown', (e) => {
+  const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+  if (!d) return;
+  e.preventDefault();
+  current = (current + d + TYPES.length) % TYPES.length; renderTabs(); $('#tab-' + TYPES[current].id).focus();
+});
+
+/* 3. 비교 표 */
+let whoSel = null;
+function renderTable() {
+  $('#who').innerHTML = [{ id: null, name: '전체' }, ...WHO].map(w =>
+    `<button class="chip" data-w="${w.id ?? ''}" aria-pressed="${w.id === whoSel}">${w.name}</button>`).join('');
+  let n = 0;
+  $('#tbody').innerHTML = TYPES.map(t => {
+    const hit = !whoSel || t.who.includes(whoSel); if (hit) n++;
+    return `<tr class="${hit ? '' : 'dim'}"><td class="name">${t.name}</td><td>${famTag(t.fam)}</td><td>${t.rentTxt}</td><td>${t.years}</td><td>${t.whoTxt}</td></tr>`;
+  }).join('');
+  $('#count').textContent = whoSel
+    ? `'${WHO.find(w => w.id === whoSel).name}'에 해당하는 유형 ${n}개`
+    : `전체 ${TYPES.length}개 유형`;
+}
+$('#who').addEventListener('click', (e) => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  whoSel = b.dataset.w || null; renderTable();
+});
+
+/* 4. 임대료 막대 */
+function renderBars() {
+  const m = +$('#market').value;
+  $('#marketOut').textContent = m + '만 원';
+  $('#bars').innerHTML = TYPES.filter(t => t.rent).map(t => {
+    const [lo, hi] = t.rent; const c = FAM[t.fam].c;
+    const left = t.upto ? 0 : lo;
+    const amt = t.upto ? `~${Math.round(m * hi / 100)}만 원` : `${Math.round(m * lo / 100)}~${Math.round(m * hi / 100)}만 원`;
+    return `<div class="bar">
+      <span class="nm">${t.name}</span>
+      <div class="track" role="img" aria-label="${t.name} ${amt}">
+        <div class="fill ${t.upto ? 'upto' : ''}" style="left:${left}%;width:${hi - left}%;--c:${c}"></div>
+        <div class="market"></div>
+      </div>
+      <span class="amt">${amt}</span>
+    </div>`;
+  }).join('');
+}
+$('#market').addEventListener('input', renderBars);
+
+/* 5. 나에게 맞는 유형 */
+let qWho = null, qInc = null;
+function renderQuiz() {
+  $('#qWho').innerHTML = WHO.map(w => `<button class="chip" data-v="${w.id}" aria-pressed="${w.id === qWho}">${w.name}</button>`).join('');
+  $('#qInc').innerHTML = INC.map(x => `<button class="chip" data-v="${x.lv}" aria-pressed="${x.lv === qInc}">${x.name}</button>`).join('');
+  if (!qWho || !qInc) {
+    $('#result').innerHTML = `<div class="rcard"><p class="why" style="margin:0">위 두 질문에 답하면 결과가 나옵니다.</p></div>`;
+    return;
+  }
+  const rows = TYPES.map(t => {
+    const whoOk = t.who.includes(qWho), incOk = qInc <= t.maxInc;
+    const ok = whoOk && incOk;
+    const why = ok ? t.whoTxt
+      : !whoOk ? '이 대상은 주 공급 대상이 아님'
+      : '소득 기준을 넘을 가능성이 큼';
+    return { t, ok, why };
+  }).sort((a, b) => b.ok - a.ok);
+  const yes = rows.filter(r => r.ok).length;
+  $('#result').innerHTML = rows.map(r => `
+    <div class="rcard ${r.ok ? 'yes' : 'no'}">
+      <div class="t">${r.t.name}<span class="badge ${r.ok ? 'yes' : 'no'}">${r.ok ? '노려볼 만함' : '어려움'}</span></div>
+      <p class="why">${r.why}</p>
+    </div>`).join('') +
+    (yes === 0 ? `<div class="rcard"><p class="why" style="margin:0">해당 유형이 없어 보입니다. 다른 대상(예: 일반 무주택)으로도 확인해 보세요.</p></div>` : '');
+}
+$('#qWho').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; qWho = b.dataset.v; renderQuiz(); });
+$('#qInc').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; qInc = +b.dataset.v; renderQuiz(); });
+
+/* 상단 메뉴: 현재 섹션 표시 */
+const navLinks = [...document.querySelectorAll('.topbar a[href^="#"]')];
+const io = new IntersectionObserver((ents) => {
+  ents.forEach(en => {
+    if (!en.isIntersecting) return;
+    navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
+  });
+}, { rootMargin: '-40% 0px -55% 0px' });
+document.querySelectorAll('section[id]').forEach(s => io.observe(s));
+
+renderTabs(); renderTable(); renderBars(); renderQuiz();
+</script>
+</body>
+</html>
